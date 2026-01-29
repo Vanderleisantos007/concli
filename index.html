@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONCLITECH - Soluções em Construção e Tecnologia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --primary-green: #66CC00;
+            --text-color: #333;
+            --light-bg: #f4f4f4;
+            --white: #ffffff;
+            --dark-gray: #2c2c2c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { line-height: 1.6; color: var(--text-color); scroll-behavior: smooth; }
+
+        /* --- Header --- */
+        header { background: var(--white); box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .container { width: 90%; max-width: 1200px; margin: auto; padding: 0 20px; }
+        nav { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .logo { font-size: 1.8rem; font-weight: bold; color: var(--primary-blue); text-transform: uppercase; }
+        .logo span { color: var(--primary-green); }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin-left: 20px; }
+        .nav-links a { text-decoration: none; color: var(--text-color); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary-green); }
+
+        /* --- Hero Section --- */
+        .hero { 
+            background: linear-gradient(rgba(0, 51, 102, 0.85), rgba(0, 51, 102, 0.85)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); 
+            background-size: cover; 
+            background-position: center; 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            text-align: center; 
+            color: var(--white); 
+            margin-top: 80px; 
+        }
+        .hero-content h1 { font-size: 3rem; margin-bottom: 20px; }
+        .hero-content p { font-size: 1.2rem; margin-bottom: 30px; }
+        
+        /* Botões */
+        .btn { display: inline-block; background: var(--primary-green); color: var(--white); padding: 12px 30px; border-radius: 5px; text-decoration: none; font-weight: bold; transition: all 0.3s; border: none; cursor: pointer; }
+        .btn:hover { background: #55aa00; transform: scale(1.05); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary-blue); color: var(--primary-blue); margin-top: 20px; }
+        .btn-outline:hover { background: var(--primary-blue); color: var(--white); }
+        .btn-large { padding: 15px 40px; font-size: 1.1rem; }
+
+        /* --- Titulos de Seção --- */
+        .section-padding { padding: 80px 0; }
+        .section-title { margin-bottom: 50px; color: var(--primary-blue); font-size: 2.5rem; text-align: center; }
+        .bg-light { background: var(--light-bg); }
+        .bg-white { background: var(--white); }
+
+        /* --- Serviços --- */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card { background: var(--white); padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s; border-bottom: 5px solid var(--primary-blue); text-align: center; }
+        .service-card:hover { transform: translateY(-10px); border-bottom: 5px solid var(--primary-green); }
+        .service-icon { font-size: 3rem; margin-bottom: 20px; color: var(--primary-blue); }
+        .service-card h3 { margin-bottom: 15px; color: var(--primary-blue); }
+
+        /* --- Sobre Nós --- */
+        .about-content { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .about-text { flex: 1; min-width: 300px; }
+        .about-text p { margin-bottom: 20px; font-size: 1.1rem; color: #555; text-align: justify; }
+        .about-list { list-style: none; margin-bottom: 30px; }
+        .about-list li { margin-bottom: 15px; display: flex; align-items: flex-start; }
+        .about-list li i { color: var(--primary-green); margin-right: 12px; margin-top: 5px; flex-shrink: 0; }
+        .about-image { flex: 1; min-width: 300px; }
+        .about-image img { width: 100%; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+
+        /* --- Por Que Escolher --- */
+        .features-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 40px; 
+        }
+        .feature-item { text-align: center; padding: 20px; }
+        .feature-icon { font-size: 2.5rem; color: var(--primary-green); margin-bottom: 15px; background: rgba(102, 204, 0, 0.1); width: 80px; height: 80px; line-height: 80px; border-radius: 50%; margin: 0 auto 20px; }
+        .feature-item h3 { margin-bottom: 10px; color: var(--primary-blue); }
+
+        /* --- Depoimentos --- */
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .testimonial-card { background: var(--white); padding: 30px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); text-align: center; border: 1px solid #eee; }
+        .testimonial-quote { color: var(--primary-green); font-size: 1.5rem; margin-bottom: 15px; }
+        .client-name { margin-top: 15px; font-weight: bold; color: var(--primary-blue); display: block; }
+        .stars { color: #FFD700; margin-top: 10px; font-size: 0.9rem; }
+
+        /* --- Footer --- */
+        footer { background: var(--primary-blue); color: var(--white); text-align: center; padding: 50px 0; }
+        .footer-text { margin-bottom: 25px; }
+        
+        /* Redes Sociais */
+        .social-links { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+        .social-btn { display: flex; justify-content: center; align-items: center; width: 45px; height: 45px; background: rgba(255, 255, 255, 0.1); color: var(--white); border-radius: 50%; text-decoration: none; transition: all 0.3s ease; font-size: 1.2rem; border: 1px solid rgba(255, 255, 255, 0.2); }
+        .social-btn:hover { background: var(--primary-green); transform: translateY(-5px); border-color: var(--primary-green); box-shadow: 0 5px 15px rgba(102, 204, 0, 0.3); }
+
+        /* Whatsapp Float com Animação PULSANDO */
+        .whatsapp-float { 
+            position: fixed; 
+            width: 60px; 
+            height: 60px; 
+            bottom: 40px; 
+            right: 40px; 
+            background-color: #25d366; 
+            color: #FFF; 
+            border-radius: 50px; 
+            text-align: center; 
+            font-size: 30px; 
+            z-index: 100; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-decoration: none; 
+            /* Animação aplicada aqui */
+            animation: pulse-green 2s infinite; 
+        }
+
+        .whatsapp-float:hover { 
+            background-color: #128c7e; 
+            animation: none; /* Para a animação ao passar o mouse */
+            transform: scale(1.1);
+        }
+
+        /* Definição da Animação de Pulso */
+        @keyframes pulse-green {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .features-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2rem; }
+            nav { flex-direction: column; height: auto; padding: 15px 0; }
+            .nav-links { margin-top: 15px; }
+            .nav-links li { margin: 0 10px; }
+            .about-content { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">CONCLI<span>TECH</span></div>
+                <ul class="nav-links">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Soluções em Construção, Climatização e Automação</h1>
+            <p>Tecnologia e qualidade para transformar o seu projeto em realidade.</p>
+            <a href="https://wa.me/message/K6QROOXB4PP3G1" class="btn btn-large">Solicitar Orçamento <i class="fab fa-whatsapp"></i></a>
+        </div>
+    </section>
+
+    <section id="servicos" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title">Nossos Serviços</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-hammer"></i></div>
+                    <h3>Reparo Estrutural</h3>
+                    <p>Tratamento de corrosão, Reforço de pilares e vigas e Impermeabilização técnica.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Elétrica</h3>
+                    <p>Instalações residenciais, prediais e manutenção de redes elétricas.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-faucet"></i></div>
+                    <h3>Hidráulica</h3>
+                    <p>Soluções completas para redes de água, esgoto e detecção de vazamentos.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-snowflake"></i></div>
+                    <h3>Climatização</h3>
+                    <p>Instalação, manutenção e limpeza de sistemas de ar-condicionado.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-wifi"></i></div>
+                    <h3>Automação</h3>
+                    <p>Casas inteligentes, controle de iluminação e segurança na palma da mão.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-couch"></i></div>
+                    <h3>Móveis Planejados</h3>
+                    <p>Design exclusivo e funcionalidade para otimizar seus espaços com elegância.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="section-padding bg-white">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title" style="text-align: left;">Sobre a CONCLITECH</h2>
+                    
+                    <p>A <strong>CONCLITECH</strong> nasceu com a missão de inovar o mercado de serviços residenciais e prediais, unindo obra bruta com a precisão da tecnologia digital. Mais do que uma empresa de engenharia, somos parceiros na realização de sonhos, trazendo modernidade para cada etapa do seu projeto.</p>
+                    
+                    <p>Utilizamos ferramentas avançadas de gestão e execução para garantir total transparência e eficiência. Nossa equipe multidisciplinar atua de forma integrada para transformar a complexidade da construção civil em processos ágeis, seguros e de altíssimo padrão.</p>
+
+                    <ul class="about-list">
+                        <li>
+                            <i class="fas fa-check-circle"></i> 
+                            <span><strong>Soluções Integradas:</strong> Reforma Estrutural, Elétrica, Hidráulica, Automação Residencial e Móveis Planejados em um só lugar.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i> 
+                            <span><strong>Tecnologia:</strong> Especialistas em Tecnologia Construtiva e Automação Residencial.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i> 
+                            <span><strong>Compromisso:</strong> Segurança, Qualidade, Pontualidade e Limpeza na execução.</span>
+                        </li>
+                    </ul>
+
+                    <a href="https://wa.me/message/K6QROOXB4PP3G1" class="btn btn-outline">Fale com um Especialista</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Ambiente Moderno CONCLITECH">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="diferenciais" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title">Por que escolher a CONCLITECH?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-tasks"></i></div>
+                    <h3>Gestão Integrada</h3>
+                    <p>Centralizamos todas as etapas da obra para evitar dores de cabeça e atrasos.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Tecnologia de Ponta</h3>
+                    <p>Uso de ferramentas digitais e automação para garantir precisão máxima.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3>Segurança e Garantia</h3>
+                    <p>Profissionais qualificados e compromisso total com as normas técnicas.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                    <h3>Pontualidade</h3>
+                    <p>Respeito rigoroso aos prazos estipulados no cronograma do projeto.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h3>Transparência Total</h3>
+                    <p>Orçamentos técnicos detalhados sem surpresas ou custos ocultos no final.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-broom"></i></div>
+                    <h3>Limpeza e Organização</h3>
+                    <p>Canteiro de obras organizado e entrega do ambiente limpo após a execução.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="depoimentos" class="section-padding bg-white">
+        <div class="container">
+            <h2 class="section-title">O que dizem nossos clientes</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left testimonial-quote"></i>
+                    <p>"A reforma do meu apartamento ficou incrível. A equipe cumpriu o prazo e a limpeza da obra me surpreendeu."</p>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <span class="client-name">- Carlos Mendes</span>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left testimonial-quote"></i>
+                    <p>"Contratei a Conclitech para automação e elétrica. Serviço técnico de primeira linha e atendimento excelente."</p>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <span class="client-name">- Fernanda Torres</span>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left testimonial-quote"></i>
+                    <p>"Os móveis planejados transformaram minha cozinha. Recomendo muito pela qualidade e profissionalismo."</p>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <span class="client-name">- Roberto Lima</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-text">
+                <p>&copy; 2025 CONCLITECH. Todos os direitos reservados.</p>
+                <p>Contato: (75) 9 9300-2368 | Atendimento via WhatsApp</p>
+            </div>
+            
+            <div class="social-links">
+                
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/message/K6QROOXB4PP3G1" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+</body>
+</html>
